@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت | جهان‌شاپ</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="adm-body">
+  <a class="skip-link" href="#adm-main">رفتن به محتوای اصلی</a>
+
+  <!-- ورود -->
+  <section class="adm-login" id="loginView" aria-labelledby="loginTitle">
+    <div class="adm-login__card">
+      <a class="adm-brand" href="index.html" aria-label="جهان‌شاپ">
+        <span class="adm-brand__mark" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><use href="assets/icons.svg#i-home"></use></svg>
+        </span>
+        <span class="adm-brand__name">جهان<span>شاپ</span></span>
+      </a>
+      <h1 id="loginTitle">ورود به پنل مدیریت</h1>
+      <p class="adm-muted">برای مدیریت دسته‌بندی‌ها و محصولات وارد شوید.</p>
+
+      <form class="adm-form" id="loginForm" novalidate>
+        <label class="adm-field">
+          <span>نام کاربری</span>
+          <input type="text" name="username" autocomplete="username" required placeholder="admin">
+        </label>
+        <label class="adm-field">
+          <span>رمز عبور</span>
+          <input type="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+        </label>
+        <p class="adm-error" id="loginError" role="alert" hidden></p>
+        <button class="adm-btn adm-btn--primary adm-btn--block" type="submit" id="loginSubmit">
+          ورود به پنل
+        </button>
+      </form>
+
+      <!-- <p class="adm-hint">
+        حساب پیش‌فرض نمایشی: <bdi dir="ltr">admin</bdi> / <bdi dir="ltr">Jahan@1404</bdi>
+      </p> -->
+      <a class="adm-back" href="index.html">
+        <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+        بازگشت به فروشگاه
+      </a>
+    </div>
+  </section>
+
+  <!-- پنل -->
+  <div class="adm-shell" id="appView" hidden>
+    <header class="adm-topbar">
+      <a class="adm-brand adm-brand--sm" href="index.html" aria-label="جهان‌شاپ">
+        <span class="adm-brand__mark" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><use href="assets/icons.svg#i-home"></use></svg>
+        </span>
+        <span class="adm-brand__name">جهان<span>شاپ</span></span>
+      </a>
+      <div class="adm-topbar__actions">
+        <button class="adm-iconbtn" type="button" data-theme-toggle aria-label="تغییر حالت روشن و تاریک">
+          <svg class="ic" data-theme-icon="light" aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+          <svg class="ic is-hidden" data-theme-icon="dark" aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+        </button>
+        <button class="adm-iconbtn" type="button" id="logoutBtnMobile" aria-label="خروج از حساب">
+          <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-arrow-left"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="adm-mobilenav" aria-label="منوی پنل مدیریت">
+      <button class="adm-mobilenav__item is-active" type="button" data-view="dashboard">
+        <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-home"></use></svg>
+        داشبورد
+      </button>
+      <button class="adm-mobilenav__item" type="button" data-view="categories">
+        <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-box"></use></svg>
+        دسته‌بندی‌ها
+      </button>
+      <button class="adm-mobilenav__item" type="button" data-view="products">
+        <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-tag"></use></svg>
+        محصولات
+      </button>
+    </nav>
+
+    <aside class="adm-side">
+      <a class="adm-brand" href="index.html" aria-label="جهان‌شاپ">
+        <span class="adm-brand__mark" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><use href="assets/icons.svg#i-home"></use></svg>
+        </span>
+        <span class="adm-brand__name">جهان<span>شاپ</span></span>
+      </a>
+      <p class="adm-side__label">مدیریت فروشگاه</p>
+      <nav class="adm-nav" aria-label="منوی پنل مدیریت">
+        <button class="adm-nav__item is-active" type="button" data-view="dashboard">
+          <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-home"></use></svg>
+          داشبورد
+        </button>
+        <button class="adm-nav__item" type="button" data-view="categories">
+          <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-box"></use></svg>
+          دسته‌بندی‌ها
+          <span class="adm-nav__count" data-count-categories>۰</span>
+        </button>
+        <button class="adm-nav__item" type="button" data-view="products">
+          <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-tag"></use></svg>
+          محصولات
+          <span class="adm-nav__count" data-count-products>۰</span>
+        </button>
+      </nav>
+      <div class="adm-side__foot">
+        <a class="adm-nav__item" href="index.html" target="_blank" rel="noopener">
+          <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-share"></use></svg>
+          مشاهدهٔ فروشگاه
+        </a>
+        <button class="adm-nav__item" type="button" data-theme-toggle>
+          <svg class="ic ic--sm" data-theme-icon="light" aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+          <svg class="ic ic--sm is-hidden" data-theme-icon="dark" aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+          تغییر پوسته
+        </button>
+        <button class="adm-nav__item adm-nav__item--danger" type="button" id="logoutBtn">
+          <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-left"></use></svg>
+          خروج
+        </button>
+      </div>
+    </aside>
+
+    <main class="adm-main" id="adm-main">
+      <!-- داشبورد -->
+      <section class="adm-view is-active" data-view-panel="dashboard" aria-labelledby="dashTitle">
+        <div class="adm-head">
+          <div>
+            <h1 id="dashTitle">داشبورد</h1>
+            <p class="adm-muted">خلاصه‌ای از وضعیت فروشگاه شما.</p>
+          </div>
+        </div>
+
+        <div class="adm-stats">
+          <article class="adm-stat">
+            <span class="adm-stat__icon"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-box"></use></svg></span>
+            <div>
+              <p class="adm-stat__label">دسته‌بندی‌ها</p>
+              <p class="adm-stat__value" data-stat="categories">۰</p>
+            </div>
+          </article>
+          <article class="adm-stat">
+            <span class="adm-stat__icon"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-tag"></use></svg></span>
+            <div>
+              <p class="adm-stat__label">کل محصولات</p>
+              <p class="adm-stat__value" data-stat="products">۰</p>
+            </div>
+          </article>
+          <article class="adm-stat">
+            <span class="adm-stat__icon"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg></span>
+            <div>
+              <p class="adm-stat__label">محصولات فعال</p>
+              <p class="adm-stat__value" data-stat="active">۰</p>
+            </div>
+          </article>
+          <article class="adm-stat">
+            <span class="adm-stat__icon"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-bolt"></use></svg></span>
+            <div>
+              <p class="adm-stat__label">ناموجود</p>
+              <p class="adm-stat__value" data-stat="out">۰</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="adm-quick">
+          <button class="adm-quick__card" type="button" data-quick="category">
+            <span class="adm-quick__icon"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></span>
+            <span>
+              <b>دسته‌بندی جدید</b>
+              <small>یک دسته‌بندی تازه بسازید</small>
+            </span>
+          </button>
+          <button class="adm-quick__card" type="button" data-quick="product">
+            <span class="adm-quick__icon"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></span>
+            <span>
+              <b>محصول جدید</b>
+              <small>با چند عکس و قیمت</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card__head">
+            <h2>آخرین محصولات</h2>
+            <button class="adm-link" type="button" data-goto="products">همهٔ محصولات</button>
+          </div>
+          <div class="adm-tablewrap">
+            <table class="adm-table">
+              <thead>
+                <tr><th>محصول</th><th>دسته‌بندی</th><th>قیمت</th><th>وضعیت</th></tr>
+              </thead>
+              <tbody data-recent-products></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- دسته‌بندی‌ها -->
+      <section class="adm-view" data-view-panel="categories" aria-labelledby="catTitle">
+        <div class="adm-head">
+          <div>
+            <h1 id="catTitle">دسته‌بندی‌ها</h1>
+            <p class="adm-muted">دسته‌بندی‌ها ساختار فروشگاه را می‌سازند؛ برای هر دسته می‌توانید محصول اضافه کنید.</p>
+          </div>
+          <button class="adm-btn adm-btn--primary" type="button" id="addCategoryBtn">
+            <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg>
+            دسته‌بندی جدید
+          </button>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-tablewrap">
+            <table class="adm-table adm-table--cats">
+              <thead>
+                <tr><th>دسته‌بندی</th><th>نشانی</th><th>ترتیب</th><th>محصولات</th><th>وضعیت</th><th><span class="sr-only">عملیات</span></th></tr>
+              </thead>
+              <tbody data-categories-body></tbody>
+            </table>
+          </div>
+          <div class="adm-empty" data-categories-empty hidden>
+            <svg class="ic ic--lg" aria-hidden="true"><use href="assets/icons.svg#i-box"></use></svg>
+            <p>هنوز دسته‌بندی‌ای نساخته‌اید.</p>
+            <button class="adm-btn adm-btn--primary" type="button" data-quick="category">ساخت اولین دسته‌بندی</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- محصولات -->
+      <section class="adm-view" data-view-panel="products" aria-labelledby="prodTitle">
+        <div class="adm-head">
+          <div>
+            <h1 id="prodTitle">محصولات</h1>
+            <p class="adm-muted">محصولات را مدیریت کنید؛ هر محصول می‌تواند تا ۱۰ عکس داشته باشد.</p>
+          </div>
+          <button class="adm-btn adm-btn--primary" type="button" id="addProductBtn">
+            <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg>
+            محصول جدید
+          </button>
+        </div>
+
+        <div class="adm-toolbar">
+          <label class="adm-search">
+            <svg class="ic ic--sm" aria-hidden="true"><use href="assets/icons.svg#i-search"></use></svg>
+            <input type="search" id="productSearch" placeholder="جست‌وجوی نام یا نشانی محصول…" aria-label="جست‌وجوی محصول">
+          </label>
+          <label class="adm-select">
+            <span class="sr-only">فیلتر دسته‌بندی</span>
+            <select id="productCategoryFilter">
+              <option value="">همهٔ دسته‌بندی‌ها</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-tablewrap">
+            <table class="adm-table adm-table--prods">
+              <thead>
+                <tr><th>محصول</th><th>دسته‌بندی</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th><span class="sr-only">عملیات</span></th></tr>
+              </thead>
+              <tbody data-products-body></tbody>
+            </table>
+          </div>
+          <div class="adm-empty" data-products-empty hidden>
+            <svg class="ic ic--lg" aria-hidden="true"><use href="assets/icons.svg#i-tag"></use></svg>
+            <p>محصولی مطابق جست‌وجو پیدا نشد.</p>
+            <button class="adm-btn adm-btn--primary" type="button" data-quick="product">افزودن محصول</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- مودال دسته‌بندی -->
+  <div class="adm-modal" id="categoryModal" hidden>
+    <div class="adm-modal__backdrop" data-close-modal></div>
+    <div class="adm-modal__panel" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="categoryModalTitle">دسته‌بندی جدید</h2>
+        <button class="adm-iconbtn" type="button" data-close-modal aria-label="بستن">
+          <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+      <form class="adm-form adm-form--grid" id="categoryForm" novalidate>
+        <input type="hidden" name="id">
+        <label class="adm-field adm-field--full">
+          <span>نام دسته‌بندی <i>*</i></span>
+          <input type="text" name="name" required maxlength="120" placeholder="مثلاً لوازم آشپزخانه">
+        </label>
+        <label class="adm-field">
+          <span>نشانی (slug)</span>
+          <input type="text" name="slug" maxlength="160" dir="ltr" placeholder="اختیاری؛ خودکار ساخته می‌شود">
+        </label>
+        <label class="adm-field">
+          <span>ترتیب نمایش</span>
+          <input type="number" name="sortOrder" min="0" max="999" value="0" inputmode="numeric">
+        </label>
+        <label class="adm-field">
+          <span>آیکون</span>
+          <select name="icon">
+            <option value="i-home">خانه</option>
+            <option value="i-cup">فنجان / آشپزخانه</option>
+            <option value="i-washer">شست‌وشو</option>
+            <option value="i-wind">تهویه</option>
+            <option value="i-box">جعبه / قطعات</option>
+            <option value="i-fridge">یخچال</option>
+            <option value="i-sofa">مبلمان</option>
+            <option value="i-bolt">برقی</option>
+            <option value="i-leaf">طبیعی</option>
+            <option value="i-sparkle">ویژه</option>
+            <option value="i-tag">برچسب</option>
+          </select>
+        </label>
+        <label class="adm-field">
+          <span>وضعیت</span>
+          <span class="adm-check">
+            <input type="checkbox" name="isActive" checked>
+            <span>فعال و نمایش در فروشگاه</span>
+          </span>
+        </label>
+        <label class="adm-field adm-field--full">
+          <span>توضیح کوتاه</span>
+          <textarea name="description" rows="2" maxlength="400" placeholder="یک توضیح کوتاه دربارهٔ این دسته‌بندی"></textarea>
+        </label>
+        <p class="adm-error adm-field--full" id="categoryFormError" role="alert" hidden></p>
+        <div class="adm-modal__foot adm-field--full">
+          <button class="adm-btn adm-btn--ghost" type="button" data-close-modal>انصراف</button>
+          <button class="adm-btn adm-btn--primary" type="submit" id="categorySubmit">ذخیرهٔ دسته‌بندی</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال محصول -->
+  <div class="adm-modal" id="productModal" hidden>
+    <div class="adm-modal__backdrop" data-close-modal></div>
+    <div class="adm-modal__panel adm-modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="adm-modal__head">
+        <h2 id="productModalTitle">محصول جدید</h2>
+        <button class="adm-iconbtn" type="button" data-close-modal aria-label="بستن">
+          <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+      <form class="adm-form adm-form--grid" id="productForm" novalidate>
+        <input type="hidden" name="id">
+
+        <label class="adm-field adm-field--full">
+          <span>نام محصول <i>*</i></span>
+          <input type="text" name="name" required maxlength="200" placeholder="مثلاً جاروبرقی بی‌سیم ایرو ۹۰۰">
+        </label>
+
+        <label class="adm-field">
+          <span>دسته‌بندی <i>*</i></span>
+          <select name="categoryId" required id="productCategorySelect"></select>
+        </label>
+        <label class="adm-field">
+          <span>نشانی (slug)</span>
+          <input type="text" name="slug" maxlength="220" dir="ltr" placeholder="اختیاری؛ خودکار ساخته می‌شود">
+        </label>
+
+        <label class="adm-field">
+          <span>برند</span>
+          <input type="text" name="brand" maxlength="120" value="جهان‌شاپ">
+        </label>
+        <label class="adm-field">
+          <span>برچسب (اختیاری)</span>
+          <input type="text" name="badge" maxlength="40" placeholder="مثلاً تخفیف، جدید، پرفروش">
+        </label>
+
+        <label class="adm-field">
+          <span>قیمت (تومان) <i>*</i></span>
+          <input type="number" name="price" min="0" step="1000" required inputmode="numeric" placeholder="8900000">
+        </label>
+        <label class="adm-field">
+          <span>قیمت قبلی (اختیاری)</span>
+          <input type="number" name="oldPrice" min="0" step="1000" inputmode="numeric" placeholder="10500000">
+        </label>
+
+        <label class="adm-field">
+          <span>موجودی</span>
+          <input type="number" name="stock" min="0" step="1" value="10" inputmode="numeric">
+        </label>
+        <label class="adm-field">
+          <span>امتیاز (۰ تا ۵)</span>
+          <input type="number" name="rating" min="0" max="5" step="0.1" value="4.5">
+        </label>
+        <label class="adm-field">
+          <span>تعداد نظرات</span>
+          <input type="number" name="reviewsCount" min="0" step="1" value="0" inputmode="numeric">
+        </label>
+        <div class="adm-field">
+          <span>وضعیت</span>
+          <div class="adm-checks">
+            <label class="adm-check"><input type="checkbox" name="isActive" checked><span>فعال</span></label>
+            <label class="adm-check"><input type="checkbox" name="isFeatured"><span>ویژه</span></label>
+          </div>
+        </div>
+
+        <div class="adm-field adm-field--full">
+          <span>عکس‌های محصول <small>(اولین عکس کاور است؛ حداکثر ۱۰ عکس)</small></span>
+          <div class="adm-upload" id="uploadZone">
+            <input type="file" id="productImagesInput" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" multiple hidden>
+            <div class="adm-upload__drop" id="uploadDrop">
+              <span class="adm-upload__icon"><svg class="ic ic--lg" aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg></span>
+              <p><b>عکس‌ها را اینجا رها کنید</b> یا <button type="button" class="adm-link" id="pickImagesBtn">انتخاب از دستگاه</button></p>
+              <small>PNG، JPG، WebP، GIF یا SVG؛ هر فایل حداکثر ۵ مگابایت</small>
+            </div>
+            <div class="adm-upload__link">
+              <input type="url" id="imageUrlInput" dir="ltr" placeholder="یا نشانی عکس را وارد کنید: assets/img/…">
+              <button class="adm-btn adm-btn--ghost adm-btn--sm" type="button" id="addImageUrlBtn">افزودن لینک</button>
+            </div>
+            <p class="adm-upload__status" id="uploadStatus" role="status" hidden></p>
+          </div>
+          <ul class="adm-images" id="productImagesList" aria-live="polite"></ul>
+        </div>
+
+        <label class="adm-field adm-field--full">
+          <span>توضیح کوتاه</span>
+          <textarea name="shortDescription" rows="2" maxlength="500" placeholder="ویژگی‌های کلیدی در یک یا دو جمله"></textarea>
+        </label>
+        <label class="adm-field adm-field--full">
+          <span>توضیحات کامل</span>
+          <textarea name="description" rows="4" placeholder="توضیح کامل محصول برای صفحهٔ محصول"></textarea>
+        </label>
+
+        <p class="adm-error adm-field--full" id="productFormError" role="alert" hidden></p>
+        <div class="adm-modal__foot adm-field--full">
+          <button class="adm-btn adm-btn--ghost" type="button" data-close-modal>انصراف</button>
+          <button class="adm-btn adm-btn--primary" type="submit" id="productSubmit">ذخیرهٔ محصول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- تأیید حذف -->
+  <div class="adm-modal adm-modal--sm" id="confirmModal" hidden>
+    <div class="adm-modal__backdrop" data-close-modal></div>
+    <div class="adm-modal__panel" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <div class="adm-modal__head">
+        <h2 id="confirmTitle">حذف شود؟</h2>
+        <button class="adm-iconbtn" type="button" data-close-modal aria-label="بستن">
+          <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="adm-confirm__text" id="confirmText"></p>
+      <div class="adm-modal__foot">
+        <button class="adm-btn adm-btn--ghost" type="button" data-close-modal>انصراف</button>
+        <button class="adm-btn adm-btn--danger" type="button" id="confirmYes">بله، حذف کن</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

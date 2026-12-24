@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" fill="none" role="img"><defs>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F8FB"/><stop offset="1" stop-color="#C7D0DA"/></linearGradient>
+<linearGradient id="steel2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6EBF1"/><stop offset="1" stop-color="#B4BEC9"/></linearGradient>
+<linearGradient id="graphite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4650"/><stop offset="1" stop-color="#1A2028"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FC0AB"/><stop offset="1" stop-color="#0B7A68"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF4F9"/><stop offset="1" stop-color="#C0CBD7"/></linearGradient>
+<radialGradient id="sh"><stop offset="0" stop-color="#0F172A" stop-opacity=".26"/><stop offset="1" stop-color="#0F172A" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="240" cy="384" rx="110" ry="15" fill="url(#sh)"/>
+<rect x="176" y="192" width="42" height="18" rx="9" fill="url(#graphite)"/>
+<rect x="262" y="192" width="42" height="18" rx="9" fill="url(#graphite)"/>
+<rect x="150" y="206" width="180" height="152" rx="32" fill="url(#steel)"/>
+<rect x="150" y="302" width="180" height="13" fill="url(#accent)" opacity=".85"/>
+<rect x="324" y="228" width="13" height="44" rx="6.5" fill="url(#graphite)"/>
+<circle cx="240" cy="330" r="13" fill="url(#steel2)"/>
+<circle cx="240" cy="330" r="5" fill="url(#accent)"/>
+<rect x="166" y="352" width="16" height="12" rx="4" fill="url(#steel2)"/>
+<rect x="298" y="352" width="16" height="12" rx="4" fill="url(#steel2)"/></svg>

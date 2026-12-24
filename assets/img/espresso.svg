@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" fill="none" role="img"><defs>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F8FB"/><stop offset="1" stop-color="#C7D0DA"/></linearGradient>
+<linearGradient id="steel2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6EBF1"/><stop offset="1" stop-color="#B4BEC9"/></linearGradient>
+<linearGradient id="graphite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4650"/><stop offset="1" stop-color="#1A2028"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FC0AB"/><stop offset="1" stop-color="#0B7A68"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF4F9"/><stop offset="1" stop-color="#C0CBD7"/></linearGradient>
+<radialGradient id="sh"><stop offset="0" stop-color="#0F172A" stop-opacity=".26"/><stop offset="1" stop-color="#0F172A" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="240" cy="408" rx="116" ry="16" fill="url(#sh)"/>
+<rect x="176" y="128" width="128" height="26" rx="13" fill="url(#steel2)"/>
+<rect x="164" y="146" width="152" height="216" rx="24" fill="url(#graphite)"/>
+<rect x="182" y="176" width="116" height="72" rx="16" fill="url(#steel)" opacity=".95"/>
+<circle cx="240" cy="212" r="17" fill="url(#accent)"/>
+<circle cx="240" cy="212" r="6" fill="#0B1A1C" opacity=".5"/>
+<rect x="300" y="236" width="10" height="86" rx="5" fill="url(#steel2)"/>
+<rect x="214" y="296" width="52" height="18" rx="6" fill="url(#steel2)"/>
+<rect x="252" y="302" width="56" height="12" rx="6" fill="url(#graphite)" transform="rotate(16 280 308)"/>
+<path d="M222 342h36l-6 42h-24z" fill="url(#steel)"/>
+<path d="M258 350c15 0 15 22 0 22" fill="none" stroke="url(#steel2)" stroke-width="7"/>
+<rect x="188" y="360" width="104" height="14" rx="7" fill="url(#steel2)"/>
+<rect x="196" y="382" width="14" height="12" rx="4" fill="url(#graphite)"/>
+<rect x="270" y="382" width="14" height="12" rx="4" fill="url(#graphite)"/></svg>
