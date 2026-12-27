@@ -17,6 +17,9 @@
 **/App_Data/*.db-shm
 **/App_Data/*.db-wal
 
+# Published database (shipped with the Linux publish)
+!publish/api/App_Data/jahanshop.db
+
 # Operating system
 Thumbs.db
 .DS_Store
